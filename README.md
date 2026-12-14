@@ -81,6 +81,9 @@ npm run lint
 - `components/lab/scenario-switching.test.tsx` renders all 16 visualizers,
   steps through every scenario, and switches scenario after the last step:
   the case that used to crash.
+- `app/opengraph-image.test.ts` renders the link-preview image and checks it
+  is a 1200×630 PNG. A layout mistake there doesn't fail the build; the image
+  is just served empty.
 
 CI runs lint, types, tests and a production build on every push to `main` and
 every pull request.

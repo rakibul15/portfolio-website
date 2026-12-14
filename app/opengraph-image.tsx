@@ -58,9 +58,14 @@ export default async function Image() {
           Senior Frontend Developer
         </div>
 
-        {/* Tagline */}
+        {/* Tagline. ImageResponse requires display: flex on any element with
+            more than one child; without it, drawing fails partway through
+            and the image is served empty. */}
         <div
           style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'baseline',
             fontSize: 32,
             fontStyle: 'italic',
             color: '#7a746c',
@@ -68,8 +73,8 @@ export default async function Image() {
             lineHeight: 1.4,
           }}
         >
-          I craft interfaces that{' '}
-          <span style={{ color: '#c0392b', fontStyle: 'normal', fontWeight: 900 }}>
+          I craft interfaces that
+          <span style={{ marginLeft: 10, color: '#c0392b', fontStyle: 'normal', fontWeight: 900 }}>
             perform.
           </span>
         </div>
