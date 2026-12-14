@@ -834,7 +834,7 @@ const toposort: GraphScenario = {
         ['A', 'B', 'C', 'D', 'E'],
         'Pop D and E (in order). Both have no outgoing edges. Done.',
         [{ label: 'order', value: '[A, B, C, D, E]' }],
-        25,
+        23,
       ),
     )
 
