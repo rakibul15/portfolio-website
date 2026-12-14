@@ -6,6 +6,7 @@ import { Group, Panel, Separator } from 'react-resizable-panels'
 import { scenarios, type BSTScenario } from '@/lib/lab/bst-data'
 import { TreeView } from './tree-view'
 import { CodePanel } from '../event-loop/code-panel'
+import { highlightedLine } from '@/lib/lab/two-language-code'
 
 const SPEEDS = [
   { label: '0.5×', ms: 1800 },
@@ -196,7 +197,7 @@ export function BSTViz() {
               </button>
             ))}
           </div>
-          <CodePanel code={scenario.code[language]} activeLine={step.codeLine ?? 0} />
+          <CodePanel code={scenario.code[language]} activeLine={highlightedLine(scenario.code, language, step.codeLine ?? 0)} />
         </div>
       </div>
 
@@ -236,7 +237,7 @@ export function BSTViz() {
               <div className="flex-1 min-h-0 overflow-y-auto border border-stroke">
                 <CodePanel
                   code={scenario.code[language]}
-                  activeLine={step.codeLine ?? 0}
+                  activeLine={highlightedLine(scenario.code, language, step.codeLine ?? 0)}
                 />
               </div>
             </div>

@@ -41,6 +41,7 @@ export function CodePanel({ code, activeLine }: CodePanelProps) {
                     : 'rgba(0,0,0,0)',
                 }}
                 transition={{ duration: 0.25 }}
+                aria-current={active ? 'step' : undefined}
                 className="flex items-center gap-3 px-2 -mx-2 relative"
               >
                 {/* Active line gutter marker — bouncy slide between lines */}

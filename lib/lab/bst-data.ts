@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Binary Search Tree visualizer — data model.
 //
 // A BST node has a value, an optional left child (smaller values),
@@ -42,7 +44,7 @@ export interface BSTScenario {
   name: string
   blurb: string
   complexity: { time: string; space: string }
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   steps: BSTStep[]
 }
 
@@ -129,6 +131,7 @@ const insert: BSTScenario = {
       `  return root`,
       `}`,
     ],
+    goLines: { 7: 6, 8: 8, 10: 11, 12: 13, 14: 15 },
   },
   steps: (() => {
     const out: BSTStep[] = []
@@ -329,6 +332,7 @@ const search: BSTScenario = {
       `  return false`,
       `}`,
     ],
+    goLines: { 1: 1, 4: 4, 5: 5 },
   },
   steps: (() => {
     const out: BSTStep[] = []
@@ -438,6 +442,7 @@ const inorder: BSTScenario = {
       `  return out`,
       `}`,
     ],
+    goLines: { 1: 1, 3: 6, 4: 7, 5: 8, 6: 11 },
   },
   steps: (() => {
     const out: BSTStep[] = []
@@ -556,6 +561,7 @@ const del: BSTScenario = {
       `  return root`,
       `}`,
     ],
+    goLines: { 1: 1, 7: 8, 12: 11, 13: 12, 14: 13, 15: 14 },
   },
   steps: (() => {
     const out: BSTStep[] = []

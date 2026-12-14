@@ -14,9 +14,11 @@ import { scenarios as nextjsCaching } from './nextjs-caching-data'
 import { scenarios as reactFiber } from './react-fiber-data'
 import { scenarios as rscBoundary } from './rsc-boundary-data'
 import { scenarios as stackingContext } from './stacking-context-data'
+import { highlightedLine, type CodeLanguage, type TwoLanguageCode } from './two-language-code'
 import { rate, scenarios as webVitals, type Vital } from './web-vitals-data'
 
 const VITALS: readonly Vital[] = ['lcp', 'inp', 'cls']
+const LANGUAGES: readonly CodeLanguage[] = ['js', 'go']
 
 interface BaseScenario {
   id: string
@@ -25,13 +27,17 @@ interface BaseScenario {
   steps: readonly { note: string }[]
 }
 
-/** One code highlight: the line a step points at, and the listing it points into. */
-interface LineRef {
+/** One line a step highlights (1-indexed, 0 meaning none) in one listing. */
+interface Highlight {
+  listing: string
+  code: readonly string[]
+  line: number
+}
+
+/** A highlight, located for error messages. */
+interface LineRef extends Highlight {
   scenario: string
   step: number
-  listing: string
-  line: number
-  lineCount: number
 }
 
 interface Lab {
@@ -40,77 +46,71 @@ interface Lab {
   lineRefs: LineRef[]
 }
 
-/**
- * Describes one visualizer's data. `listings` returns the code a step's line
- * numbers point into (1-indexed, 0 meaning no highlight), and `lines` returns
- * those line numbers.
- */
+/** Describes one visualizer's data, and what each step highlights. */
 function lab<S extends BaseScenario>(
   name: string,
   scenarios: readonly S[],
-  code?: {
-    listings: (scenario: S, step: S['steps'][number]) => Record<string, readonly string[]>
-    lines: (step: S['steps'][number]) => readonly number[]
-  },
+  highlights: (scenario: S, step: S['steps'][number]) => Highlight[] = () => [],
 ): Lab {
-  const lineRefs: LineRef[] = []
-  for (const scenario of scenarios) {
-    scenario.steps.forEach((step, index) => {
-      if (!code) return
-      for (const [listing, lines] of Object.entries(code.listings(scenario, step))) {
-        for (const line of code.lines(step)) {
-          lineRefs.push({ scenario: scenario.id, step: index + 1, listing, line, lineCount: lines.length })
-        }
-      }
-    })
-  }
+  const lineRefs = scenarios.flatMap((scenario) =>
+    scenario.steps.flatMap((step, index) =>
+      highlights(scenario, step).map((h) => ({ ...h, scenario: scenario.id, step: index + 1 })),
+    ),
+  )
   return { name, scenarios, lineRefs }
 }
 
 const optionalLine = (step: { codeLine?: number }) =>
   step.codeLine === undefined ? [] : [step.codeLine]
-// Each step has one line number, written against the TypeScript listing. The
-// Go tab reuses it, so Go highlights only line up where the two listings do;
-// per-language line numbers would fix that.
-const bothLanguages = (scenario: { code: { js: string[]; go: string[] } }) => ({
-  js: scenario.code.js,
-})
+
+/** Highlights in one listing. */
+const inListing =
+  <S, T>(listing: string, code: (scenario: S) => readonly string[], lines: (step: T) => readonly number[]) =>
+  (scenario: S, step: T): Highlight[] =>
+    lines(step).map((line) => ({ listing, code: code(scenario), line }))
+
+/** Highlights in both tabs: the step's TypeScript line, and the Go line it maps to. */
+const inBothLanguages = (scenario: { code: TwoLanguageCode }, step: { codeLine?: number }): Highlight[] =>
+  optionalLine(step).flatMap((line) =>
+    LANGUAGES.map((language) => ({
+      listing: language,
+      code: scenario.code[language],
+      line: highlightedLine(scenario.code, language, line),
+    })),
+  )
+
+const twoLanguageLabs = [
+  { name: 'algorithms', scenarios: algorithms },
+  { name: 'async patterns', scenarios: asyncPatterns },
+  { name: 'binary search tree', scenarios: bst },
+  { name: 'dynamic programming', scenarios: dp },
+  { name: 'graph', scenarios: graph },
+  { name: 'heap', scenarios: heap },
+  { name: 'linked list', scenarios: linkedList },
+]
 
 const labs: Lab[] = [
-  lab('algorithms', algorithms, { listings: bothLanguages, lines: optionalLine }),
-  lab('async patterns', asyncPatterns, { listings: bothLanguages, lines: optionalLine }),
-  lab('binary search tree', bst, { listings: bothLanguages, lines: optionalLine }),
-  lab('dynamic programming', dp, { listings: bothLanguages, lines: (step) => [step.codeLine] }),
-  lab('effect timing', effectTiming, { listings: (s) => ({ code: s.code }), lines: optionalLine }),
-  lab('event loop', eventLoop, { listings: (s) => ({ code: s.code }), lines: (step) => [step.line] }),
-  lab('graph', graph, { listings: bothLanguages, lines: optionalLine }),
-  lab('heap', heap, { listings: bothLanguages, lines: optionalLine }),
-  lab('JS fundamentals', jsFundamentals, {
-    listings: (s) => ({ code: s.code }),
-    lines: (step) => [step.codeLine],
-  }),
-  lab('JS utilities', jsUtilities, {
-    listings: (s) => ({ code: s.code }),
-    lines: (step) => [step.codeLine],
-  }),
-  lab('linked list', linkedList, { listings: bothLanguages, lines: optionalLine }),
+  ...twoLanguageLabs.map(({ name, scenarios }) =>
+    lab<(typeof scenarios)[number]>(name, scenarios, inBothLanguages),
+  ),
+  lab('effect timing', effectTiming, inListing('code', (s) => s.code, optionalLine)),
+  lab('event loop', eventLoop, inListing('code', (s) => s.code, (step) => [step.line])),
+  lab('JS fundamentals', jsFundamentals, inListing('code', (s) => s.code, (step) => [step.codeLine])),
+  lab('JS utilities', jsUtilities, inListing('code', (s) => s.code, (step) => [step.codeLine])),
   lab('Next.js caching', nextjsCaching),
-  lab('React Fiber', reactFiber, { listings: (s) => ({ code: s.code }), lines: optionalLine }),
-  lab('Server Components boundary', rscBoundary, {
-    listings: (s) => ({ serverCode: s.serverCode }),
-    lines: optionalLine,
-  }),
-  lab('stacking context', stackingContext, {
-    listings: (s) => ({ code: s.code }),
-    lines: (step) => step.codeLines,
-  }),
+  lab('React Fiber', reactFiber, inListing('code', (s) => s.code, optionalLine)),
+  lab('Server Components boundary', rscBoundary, inListing('serverCode', (s) => s.serverCode, optionalLine)),
+  lab('stacking context', stackingContext, inListing('code', (s) => s.code, (step) => step.codeLines)),
   // The viz shows the "before" code until the fix, then the "after" code.
-  lab('web vitals', webVitals, {
-    listings: (s, step): Record<string, readonly string[]> =>
-      step.phase === 'before-fix' ? { before: s.before } : { after: s.after },
-    lines: optionalLine,
-  }),
+  lab('web vitals', webVitals, (s, step) =>
+    step.phase === 'before-fix'
+      ? inListing('before', () => s.before, optionalLine)(s, step)
+      : inListing('after', () => s.after, optionalLine)(s, step),
+  ),
 ]
+
+const describe_ = (ref: LineRef) =>
+  `${ref.scenario} step ${ref.step}: ${ref.listing} line ${ref.line} of ${ref.code.length}`
 
 describe.each(labs)('$name data', ({ scenarios, lineRefs }) => {
   it('has at least one scenario', () => {
@@ -139,9 +139,33 @@ describe.each(labs)('$name data', ({ scenarios, lineRefs }) => {
 
   it('points every code highlight at a line that exists', () => {
     const outOfRange = lineRefs
-      .filter((ref) => !Number.isInteger(ref.line) || ref.line < 0 || ref.line > ref.lineCount)
-      .map((ref) => `${ref.scenario} step ${ref.step}: ${ref.listing} line ${ref.line} of ${ref.lineCount}`)
+      .filter((ref) => !Number.isInteger(ref.line) || ref.line < 0 || ref.line > ref.code.length)
+      .map(describe_)
     expect(outOfRange).toEqual([])
+  })
+
+  // A file-name header such as `// app/page.tsx` is fine: it points at the file.
+  it('highlights code, not a blank line or a comment', () => {
+    const fileName = /^\/\/ [\w./[\]()-]+\.\w+$/
+    const notCode = lineRefs
+      .filter((ref) => {
+        const text = ref.code[ref.line - 1]?.trim()
+        return ref.line > 0 && (text === '' || (text?.startsWith('//') && !fileName.test(text)))
+      })
+      .map((ref) => `${describe_(ref)}: ${JSON.stringify(ref.code[ref.line - 1])}`)
+    expect(notCode).toEqual([])
+  })
+})
+
+describe.each(twoLanguageLabs)('$name Go highlights', ({ scenarios }) => {
+  it('map exactly the TypeScript lines the steps highlight', () => {
+    for (const scenario of scenarios) {
+      const highlighted = [...new Set(scenario.steps.flatMap(optionalLine))]
+        .filter((line) => line > 0)
+        .sort((a, b) => a - b)
+      const mapped = Object.keys(scenario.code.goLines).map(Number).sort((a, b) => a - b)
+      expect(mapped, scenario.id).toEqual(highlighted)
+    }
   })
 })
 

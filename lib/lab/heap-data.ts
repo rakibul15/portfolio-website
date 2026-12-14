@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Heap visualizer — data model.
 //
 // A heap is stored as an array but viewed as a complete binary tree:
@@ -43,7 +45,7 @@ export interface HeapScenario {
   // 'max' or 'min' affects the tree-view tinting at the title level
   heapKind: 'max' | 'min'
   complexity: { time: string; space: string }
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   steps: HeapStep[]
 }
 
@@ -91,6 +93,7 @@ const insert: HeapScenario = {
       `  }`,
       `}`,
     ],
+    goLines: { 4: 3, 5: 4, 8: 7, 9: 8, 11: 10, 13: 12 },
   },
   steps: [
     {
@@ -225,6 +228,7 @@ const extract: HeapScenario = {
       `  return max, true`,
       `}`,
     ],
+    goLines: { 1: 1, 3: 3, 9: 9, 14: 13, 15: 14, 17: 16, 19: 18 },
   },
   steps: [
     {
@@ -364,6 +368,7 @@ const heapify: HeapScenario = {
       `  }`,
       `}`,
     ],
+    goLines: { 4: 3, 7: 6, 14: 12, 16: 14, 17: 15 },
   },
   steps: [
     {
@@ -540,6 +545,7 @@ const topK: HeapScenario = {
       `  return *h  // sort if you need ranked order`,
       `}`,
     ],
+    goLines: { 2: 4, 6: 9, 8: 11, 9: 12, 13: 16 },
   },
   steps: (() => {
     // Stream: [3, 1, 7, 5, 9, 2, 6, 8], K = 3

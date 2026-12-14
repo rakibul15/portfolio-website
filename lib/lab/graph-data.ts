@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Graph visualizer — data model.
 //
 // Nodes are positioned by hand in [0, 1] coordinate space so the SVG
@@ -61,7 +63,7 @@ export interface GraphScenario {
   flavor: 'bfs' | 'dfs' | 'toposort' | 'cycle'
   directed: boolean
   complexity: { time: string; space: string }
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   steps: GraphStep[]
 }
 
@@ -157,6 +159,7 @@ const bfs: GraphScenario = {
       `  return order`,
       `}`,
     ],
+    goLines: { 2: 2, 3: 3, 7: 6, 13: 14, 17: 18 },
   },
   steps: (() => {
     const out: GraphStep[] = []
@@ -437,6 +440,7 @@ const dfs: GraphScenario = {
       `  return order`,
       `}`,
     ],
+    goLines: { 7: 8, 14: 15, 15: 16 },
   },
   steps: (() => {
     const out: GraphStep[] = []
@@ -668,6 +672,7 @@ const toposort: GraphScenario = {
       `  return order`,
       `}`,
     ],
+    goLines: { 1: 1, 4: 3, 11: 10, 18: 18, 20: 20, 23: 23 },
   },
   steps: (() => {
     const out: GraphStep[] = []
@@ -919,6 +924,7 @@ const cycleDetect: GraphScenario = {
       `  return false`,
       `}`,
     ],
+    goLines: { 4: 5, 7: 9, 9: 11, 10: 12, 17: 19 },
   },
   steps: (() => {
     const out: GraphStep[] = []

@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Linked List visualizer — data model.
 //
 // Each scenario steps through a linked-list operation. The renderer shows
@@ -60,7 +62,7 @@ export interface LLScenario {
   variant: 'singly' | 'doubly' | 'cycle'
   blurb: string
   complexity: { time: string; space: string }
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   steps: LLStep[]
 }
 
@@ -141,6 +143,7 @@ const insertDelete: LLScenario = {
       `  if prev.Next != nil { prev.Next = prev.Next.Next }`,
       `}`,
     ],
+    goLines: { 1: 1, 5: 6, 11: 11, 15: 15 },
   },
   steps: (() => {
     const out: LLStep[] = []
@@ -297,6 +300,7 @@ const reverse: LLScenario = {
       `  return prev`,
       `}`,
     ],
+    goLines: { 2: 2, 6: 6, 7: 7, 8: 8, 12: 12 },
   },
   steps: (() => {
     const A: LLNode = { id: 'a', value: 1, state: 'normal' }
@@ -504,6 +508,7 @@ const cycle: LLScenario = {
       `  return false`,
       `}`,
     ],
+    goLines: { 2: 2, 5: 4, 9: 8 },
   },
   steps: (() => {
     // List: A → B → C → D → E → back to C (cycle)
@@ -623,6 +628,7 @@ const doubly: LLScenario = {
       `  node.Next = fresh`,
       `}`,
     ],
+    goLines: { 1: 1, 7: 6, 10: 7, 12: 11 },
   },
   steps: (() => {
     const A: LLNode = { id: 'a', value: 1, state: 'normal' }

@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Dynamic Programming visualizer — 1D and 2D DP table walkthroughs.
 
 export type CellState =
@@ -35,7 +37,7 @@ export interface DPScenario {
   flavor: '1d' | '2d'
   blurb: string
   complexity: { time: string; space: string }
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   steps: DPStep[]
 }
 
@@ -85,6 +87,7 @@ const climbingStairs: DPScenario = {
       `  return dp[n]`,
       `}`,
     ],
+    goLines: { 4: 4, 6: 6, 9: 9, 11: 11 },
   },
   steps: (() => {
     const n = 6
@@ -233,6 +236,7 @@ const houseRobber: DPScenario = {
       `  return dp[n-1]`,
       `}`,
     ],
+    goLines: { 6: 6, 8: 8, 11: 11, 13: 13 },
   },
   steps: (() => {
     // nums = [2, 7, 9, 3, 1]
@@ -387,6 +391,7 @@ const editDistance: DPScenario = {
       `  return dp[m][n]`,
       `}`,
     ],
+    goLines: { 3: 3, 7: 7, 11: 11, 12: 12, 14: 14, 22: 19 },
   },
   steps: (() => {
     // a = "cat", b = "cut" → distance 1 (replace 'a' with 'u')
