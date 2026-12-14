@@ -464,7 +464,7 @@ const dfs: GraphScenario = {
         [],
         'Same graph. Start DFS at A. Recursive — call stack tracks where we are.',
         [{ label: 'start', value: 'A' }],
-        13,
+        14,
       ),
     )
 
@@ -727,7 +727,7 @@ const toposort: GraphScenario = {
         [],
         'Step 2: queue all zero-indegree nodes. Only A has indegree 0.',
         [{ label: 'queue', value: '[A]' }],
-        13,
+        11,
       ),
     )
 
@@ -755,7 +755,7 @@ const toposort: GraphScenario = {
           { label: 'queue', value: '[B, C]' },
           { label: 'order', value: '[A]' },
         ],
-        22,
+        20,
       ),
     )
 
@@ -783,7 +783,7 @@ const toposort: GraphScenario = {
           { label: 'queue', value: '[C, D]' },
           { label: 'order', value: '[A, B]' },
         ],
-        22,
+        20,
       ),
     )
 
@@ -817,7 +817,7 @@ const toposort: GraphScenario = {
           { label: 'queue', value: '[D, E]' },
           { label: 'order', value: '[A, B, C]' },
         ],
-        22,
+        20,
       ),
     )
 
@@ -1032,7 +1032,7 @@ const cycleDetect: GraphScenario = {
         cycleEdges.map((e) =>
           e.fromId === 'D' && e.toId === 'B' ? { ...e, state: 'back-edge' } : e,
         ),
-        19,
+        17,
       ),
     )
 

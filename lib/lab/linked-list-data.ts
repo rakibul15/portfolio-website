@@ -197,7 +197,7 @@ const insertDelete: LLScenario = {
       ],
       showNullTerminator: true,
       note: 'insertAfter(prev = 20, 25): create node 25 with next = prev.next. Then prev.next = node 25.',
-      codeLine: 9,
+      codeLine: 11,
     })
 
     // Step 5: stabilize
@@ -213,7 +213,7 @@ const insertDelete: LLScenario = {
       edges: buildEdges([{ ...NEW1, state: 'normal' }, A, B, NEW2, C]),
       showNullTerminator: true,
       note: 'After insert: head → 5 → 10 → 20 → 25 → 30 → NULL.',
-      codeLine: 9,
+      codeLine: 11,
     })
 
     // Step 6: deleteAfter(B) — drops 25
@@ -238,7 +238,7 @@ const insertDelete: LLScenario = {
       ],
       showNullTerminator: true,
       note: 'deleteAfter(prev = 20): set prev.next = prev.next.next. The 25 node is unreachable — GC will collect it.',
-      codeLine: 13,
+      codeLine: 15,
     })
 
     // Step 7: final
@@ -248,7 +248,7 @@ const insertDelete: LLScenario = {
       edges: buildEdges([{ ...NEW1, state: 'normal' }, A, B, C]),
       showNullTerminator: true,
       note: 'After delete: head → 5 → 10 → 20 → 30 → NULL. One pointer rewire, O(1).',
-      codeLine: 13,
+      codeLine: 15,
     })
 
     return out
@@ -458,7 +458,7 @@ const reverse: LLScenario = {
       edges: buildEdges(reversed),
       showNullTerminator: true,
       note: 'Done. curr is NULL → exit loop. Return prev = node 4 as the new head.',
-      codeLine: 13,
+      codeLine: 12,
     })
 
     return out
@@ -566,7 +566,7 @@ const cycle: LLScenario = {
       edges: baseEdges,
       showNullTerminator: false,
       note: 'Tick 3. slow → 4. fast steps from 5 → 3 (cycle) → 4. They MEET at node 4. Return true.',
-      codeLine: 8,
+      codeLine: 9,
     })
 
     out.push({
@@ -575,7 +575,7 @@ const cycle: LLScenario = {
       edges: baseEdges,
       showNullTerminator: false,
       note: "Cycle detected. Without Floyd's, we would have needed O(n) space (a visited set). This is O(1).",
-      codeLine: 8,
+      codeLine: 9,
     })
 
     return out

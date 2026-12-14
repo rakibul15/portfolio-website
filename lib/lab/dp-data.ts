@@ -287,7 +287,7 @@ const houseRobber: DPScenario = {
       ],
       formula: 'dp[2] = max(7, 11) = 11',
       note: 'i=2. Choice: skip house 2 (keep dp[1]=7) OR rob it (dp[0]+9=11). Take max.',
-      codeLine: 12,
+      codeLine: 11,
     })
 
     out.push({
@@ -299,7 +299,7 @@ const houseRobber: DPScenario = {
       ],
       formula: 'dp[3] = max(11, 10) = 11',
       note: 'i=3. Skipping this small house keeps more loot than robbing it.',
-      codeLine: 12,
+      codeLine: 11,
     })
 
     out.push({
@@ -311,7 +311,7 @@ const houseRobber: DPScenario = {
       ],
       formula: 'dp[4] = max(11, 12) = 12',
       note: 'i=4. Robbing this house wins by 1.',
-      codeLine: 12,
+      codeLine: 11,
     })
 
     out.push({
@@ -321,7 +321,7 @@ const houseRobber: DPScenario = {
         { label: 'plan', value: 'rob houses 0, 2, 4 (loot 2+9+1)' },
       ],
       note: 'Done. Max loot = 12. Plan: rob houses 0, 2, 4 (skip adjacency rule respected).',
-      codeLine: 14,
+      codeLine: 13,
     })
 
     return out
@@ -486,7 +486,7 @@ const editDistance: DPScenario = {
       ],
       formula: 'match → dp[1][1] = dp[0][0] = 0',
       note: 'a[0]=c, b[0]=c. Match! Take diagonal value (no cost).',
-      codeLine: 13,
+      codeLine: 12,
     })
 
     filled.add('1,1')
@@ -503,7 +503,7 @@ const editDistance: DPScenario = {
       ],
       formula: 'mismatch → 1 + min(2, 0, 1) = 1',
       note: 'Mismatch. Take min of three neighbors + 1.',
-      codeLine: 16,
+      codeLine: 14,
     })
     filled.add('1,2')
 
@@ -515,7 +515,7 @@ const editDistance: DPScenario = {
       vars: [{ label: 'i,j', value: '(1, 3)' }],
       formula: 'mismatch → 1 + min(3, 1, 2) = 2',
       note: 'Continue along row 1. dp[1][3] = 2.',
-      codeLine: 16,
+      codeLine: 14,
     })
     filled.add('1,3')
 
@@ -528,7 +528,7 @@ const editDistance: DPScenario = {
       vars: [{ label: 'i,j', value: '(2, 1)' }],
       formula: 'mismatch → 1 + min(0, 2, 1) = 1',
       note: 'Row 2: a vs c at (2,1). dp[2][1] = 1.',
-      codeLine: 16,
+      codeLine: 14,
     })
     filled.add('2,1')
 
@@ -540,7 +540,7 @@ const editDistance: DPScenario = {
       vars: [{ label: 'i,j', value: '(2, 2)' }],
       formula: 'mismatch → 1 + min(1, 1, 0) = 1',
       note: 'a vs u. dp[2][2] = 1.',
-      codeLine: 16,
+      codeLine: 14,
     })
     filled.add('2,2')
 
@@ -574,7 +574,7 @@ const editDistance: DPScenario = {
       ],
       formula: 'match → dp[3][3] = dp[2][2] = 1',
       note: 'Last cell. a[2]=t, b[2]=t. Match! Take diagonal.',
-      codeLine: 13,
+      codeLine: 12,
     })
     filled.add('3,3')
 

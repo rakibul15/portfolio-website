@@ -275,7 +275,7 @@ const tp: AlgoScenario = {
           { label: 'verdict', value: '13 > 10 → right--' },
         ],
         'sum = 2 + 11 = 13. Too big. Move right pointer inward.',
-        7,
+        8,
       ),
       make(
         0,
@@ -286,7 +286,7 @@ const tp: AlgoScenario = {
           { label: 'verdict', value: '9 < 10 → left++' },
         ],
         'right=3 (arr[3]=7). sum = 2 + 7 = 9. Too small. Move left inward.',
-        6,
+        7,
       ),
       make(
         1,
@@ -297,7 +297,7 @@ const tp: AlgoScenario = {
           { label: 'verdict', value: '= target ✓' },
         ],
         'left=1 (arr[1]=3). sum = 3 + 7 = 10. Match! Return [1, 3].',
-        5,
+        6,
         true,
       ),
     ]
@@ -591,7 +591,7 @@ const bfs: AlgoScenario = {
     v.add('2,2')
     steps.push(make(v, q, { r: 2, c: 2 }, 3, 'Pop (2,2). Mark visited. Isolated cell — no land neighbors. Island 3 done.', 13))
 
-    steps.push(make(v, q, undefined, 3, 'Sweep finishes. Return 3 islands.', 25))
+    steps.push(make(v, q, undefined, 3, 'Sweep finishes. Return 3 islands.', 24))
 
     return steps
   })(),

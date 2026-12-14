@@ -271,7 +271,7 @@ const throttle: AsyncPatternScenario = {
       out.push({ events: [...events], nowMs, vars, note, codeLine })
     }
 
-    push(0, [], [{ label: 'last call', value: 'never' }], 'User scrolls. onScroll fires rapidly.', 11)
+    push(0, [], [{ label: 'last call', value: 'never' }], 'User scrolls. onScroll fires rapidly.', 13)
 
     push(
       100,

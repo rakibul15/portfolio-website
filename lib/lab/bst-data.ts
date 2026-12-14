@@ -574,7 +574,7 @@ const del: BSTScenario = {
         baseTree(),
         [{ label: 'target', value: 'delete 5 (root)' }],
         'Delete 5 (the root). 5 has TWO children — we need to find its in-order successor.',
-        7,
+        1,
       ),
     )
 
@@ -587,7 +587,7 @@ const del: BSTScenario = {
           { label: 'case', value: 'two children' },
         ],
         'Found 5. Both subtrees exist → cannot just unlink. Find the smallest value in the RIGHT subtree.',
-        12,
+        7,
       ),
     )
 
@@ -604,7 +604,7 @@ const del: BSTScenario = {
           { label: 'curr', value: '7' },
         ],
         'Successor = leftmost node of right subtree. Right of 5 is 7.',
-        13,
+        12,
       ),
     )
     out.push(
@@ -620,7 +620,7 @@ const del: BSTScenario = {
           { label: 'reason', value: 'leftmost of right subtree' },
         ],
         'Walk left from 7 → 6. Left of 6 is null. So 6 is the in-order successor.',
-        14,
+        13,
       ),
     )
 
@@ -637,7 +637,7 @@ const del: BSTScenario = {
           { label: 'next', value: 'delete original 6 from right subtree' },
         ],
         'Copy the successor value (6) into the root node. Now we have two 6s — delete the original.',
-        15,
+        14,
       ),
     )
 
@@ -654,7 +654,7 @@ const del: BSTScenario = {
           { label: 'tree size', value: '6' },
         ],
         'Original 6 was a leaf — easy delete. Tree is still a valid BST: every left subtree < node < every right subtree.',
-        16,
+        15,
       ),
     )
 
