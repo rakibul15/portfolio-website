@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // The fonts live in app/fonts rather than coming from next/font/google, so a
@@ -28,7 +29,7 @@ const outfit = localFont({
   weight: "100 900",
 });
 
-const siteUrl = "https://rakibulhasan.dev";
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   title: {
@@ -58,8 +59,10 @@ export const metadata: Metadata = {
   creator: "Rakibul Hasan",
   publisher: "Rakibul Hasan",
   metadataBase: new URL(siteUrl),
+  // "./" resolves to each page's own path. "/" made every page, /lab
+  // included, declare the home page as its canonical URL.
   alternates: {
-    canonical: "/",
+    canonical: "./",
   },
   openGraph: {
     title: "Rakibul Hasan — Senior Frontend Developer",
@@ -69,21 +72,14 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Rakibul Hasan — Portfolio",
     locale: "en_US",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Rakibul Hasan — Senior Frontend Developer",
-      },
-    ],
+    // The image comes from app/opengraph-image.tsx.
   },
+  // No twitter:image: X falls back to og:image.
   twitter: {
     card: "summary_large_image",
     title: "Rakibul Hasan — Senior Frontend Developer",
     description:
       "I craft interfaces that perform. 5+ years building scalable web apps with React, Next.js & TypeScript.",
-    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -111,7 +107,7 @@ const jsonLd = {
   description:
     "Senior Frontend Developer with 5+ years of experience in React, Next.js, TypeScript. Building scalable and accessible web applications.",
   url: siteUrl,
-  image: `${siteUrl}/photo.jpg`,
+  image: `${siteUrl}/photo.png`,
   email: "rakib251193@gmail.com",
   telephone: "+8801777871569",
   address: {
