@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Heap visualizer — data model.
 //
 // A heap is stored as an array but viewed as a complete binary tree:
@@ -43,7 +45,7 @@ export interface HeapScenario {
   // 'max' or 'min' affects the tree-view tinting at the title level
   heapKind: 'max' | 'min'
   complexity: { time: string; space: string }
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   steps: HeapStep[]
 }
 
@@ -91,6 +93,7 @@ const insert: HeapScenario = {
       `  }`,
       `}`,
     ],
+    goLines: { 4: 3, 5: 4, 8: 7, 9: 8, 11: 10, 13: 12 },
   },
   steps: [
     {
@@ -225,6 +228,7 @@ const extract: HeapScenario = {
       `  return max, true`,
       `}`,
     ],
+    goLines: { 1: 1, 3: 3, 9: 9, 14: 13, 15: 14, 17: 16, 19: 18 },
   },
   steps: [
     {
@@ -364,6 +368,7 @@ const heapify: HeapScenario = {
       `  }`,
       `}`,
     ],
+    goLines: { 4: 3, 7: 6, 14: 12, 16: 14, 17: 15 },
   },
   steps: [
     {
@@ -374,7 +379,7 @@ const heapify: HeapScenario = {
         { label: 'last non-leaf', value: 'index 2 (= 6)' },
       ],
       note: 'Start with unsorted [3, 1, 6, 5, 2, 4]. Last non-leaf is at (n/2)-1 = 2. Leaves (indices 3, 4, 5) are already trivially heaps.',
-      codeLine: 3,
+      codeLine: 4,
     },
     {
       array: [3, 1, 6, 5, 2, 4],
@@ -418,7 +423,7 @@ const heapify: HeapScenario = {
         { label: 'i', value: '3' },
       ],
       note: 'Swap a[1] ↔ a[3]. Array: [3, 5, 6, 1, 2, 4]. Continue siftDown from index 3.',
-      codeLine: 16,
+      codeLine: 17,
     },
     {
       array: [3, 5, 6, 1, 2, 4],
@@ -428,7 +433,7 @@ const heapify: HeapScenario = {
         { label: 'children', value: 'l=7, r=8 (out of bounds)' },
       ],
       note: 'At index 3. Children at 7, 8 — out of bounds. Subtree done.',
-      codeLine: 15,
+      codeLine: 16,
     },
     {
       array: [3, 5, 6, 1, 2, 4],
@@ -455,7 +460,7 @@ const heapify: HeapScenario = {
         { label: 'i', value: '2' },
       ],
       note: 'Swap a[0] ↔ a[2]. Array: [6, 5, 3, 1, 2, 4]. Continue from index 2.',
-      codeLine: 16,
+      codeLine: 17,
     },
     {
       array: [6, 5, 3, 1, 2, 4],
@@ -477,7 +482,7 @@ const heapify: HeapScenario = {
         { label: 'i', value: '5' },
       ],
       note: 'Swap. Array: [6, 5, 4, 1, 2, 3]. Continue from index 5. No children — done.',
-      codeLine: 16,
+      codeLine: 17,
     },
     {
       array: [6, 5, 4, 1, 2, 3],
@@ -540,6 +545,7 @@ const topK: HeapScenario = {
       `  return *h  // sort if you need ranked order`,
       `}`,
     ],
+    goLines: { 2: 4, 6: 9, 8: 11, 9: 12, 13: 16 },
   },
   steps: (() => {
     // Stream: [3, 1, 7, 5, 9, 2, 6, 8], K = 3
@@ -629,7 +635,7 @@ const topK: HeapScenario = {
         { label: 'min', value: '3' },
       ],
       note: 'Popped 1, pushed 5. Heap now [3, 7, 5]. Min = 3.',
-      codeLine: 10,
+      codeLine: 9,
     })
 
     out.push({
@@ -657,7 +663,7 @@ const topK: HeapScenario = {
         { label: 'min', value: '5' },
       ],
       note: 'Heap [5, 7, 9]. Min = 5.',
-      codeLine: 10,
+      codeLine: 9,
     })
 
     out.push({
@@ -709,7 +715,7 @@ const topK: HeapScenario = {
         { label: 'sorted desc', value: '[9, 8, 7]' },
       ],
       note: 'Done. Top 3 = {7, 8, 9}. The min-heap held them; sort if you need ranked order. O(n log K) total.',
-      codeLine: 14,
+      codeLine: 13,
     })
 
     return out

@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Algorithm Patterns — visualizer data model.
 //
 // Four classic interview patterns, each animated step-by-step:
@@ -71,7 +73,7 @@ export interface AlgoScenario {
   // Source code in multiple languages. Code-line indices in steps refer to
   // BOTH versions — keep the two implementations aligned line-by-line where
   // possible, or accept that highlights are approximate when languages differ.
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   // Big-O summary shown below the controls
   complexity: { time: string; space: string }
   steps: AlgoStep[]
@@ -128,6 +130,7 @@ const sw: AlgoScenario = {
       `  return max`,
       `}`,
     ],
+    goLines: { 3: 3, 5: 5, 6: 6, 7: 7, 10: 10, 11: 11, 13: 13 },
   },
   steps: (() => {
     const s = 'p w w k e w'.split(' ')
@@ -218,6 +221,7 @@ const tp: AlgoScenario = {
       `  return 0, 0, false`,
       `}`,
     ],
+    goLines: { 2: 2, 6: 6, 7: 7, 8: 7 },
   },
   steps: (() => {
     const arr = [2, 3, 5, 7, 11]
@@ -275,7 +279,7 @@ const tp: AlgoScenario = {
           { label: 'verdict', value: '13 > 10 → right--' },
         ],
         'sum = 2 + 11 = 13. Too big. Move right pointer inward.',
-        7,
+        8,
       ),
       make(
         0,
@@ -286,7 +290,7 @@ const tp: AlgoScenario = {
           { label: 'verdict', value: '9 < 10 → left++' },
         ],
         'right=3 (arr[3]=7). sum = 2 + 7 = 9. Too small. Move left inward.',
-        6,
+        7,
       ),
       make(
         1,
@@ -297,7 +301,7 @@ const tp: AlgoScenario = {
           { label: 'verdict', value: '= target ✓' },
         ],
         'left=1 (arr[1]=3). sum = 3 + 7 = 10. Match! Return [1, 3].',
-        5,
+        6,
         true,
       ),
     ]
@@ -341,6 +345,7 @@ const bs: AlgoScenario = {
       `  return -1`,
       `}`,
     ],
+    goLines: { 2: 2, 5: 5, 6: 6, 7: 7, 8: 7 },
   },
   steps: (() => {
     const arr = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53]
@@ -479,6 +484,7 @@ const bfs: AlgoScenario = {
       `  return count`,
       `}`,
     ],
+    goLines: { 1: 1, 9: 9, 10: 10, 13: 14, 24: 27 },
   },
   steps: (() => {
     const rows = 3,
@@ -591,7 +597,7 @@ const bfs: AlgoScenario = {
     v.add('2,2')
     steps.push(make(v, q, { r: 2, c: 2 }, 3, 'Pop (2,2). Mark visited. Isolated cell — no land neighbors. Island 3 done.', 13))
 
-    steps.push(make(v, q, undefined, 3, 'Sweep finishes. Return 3 islands.', 25))
+    steps.push(make(v, q, undefined, 3, 'Sweep finishes. Return 3 islands.', 24))
 
     return steps
   })(),
@@ -637,6 +643,7 @@ const ts: AlgoScenario = {
       `  return 0, 0, false`,
       `}`,
     ],
+    goLines: { 2: 2, 4: 4, 5: 5, 6: 6, 7: 7 },
   },
   steps: (() => {
     const arr = [3, 1, 8, 4, 2, 7]
@@ -726,6 +733,7 @@ const kad: AlgoScenario = {
       `  return best`,
       `}`,
     ],
+    goLines: { 2: 2, 6: 6, 7: 8, 9: 10 },
   },
   steps: (() => {
     const arr = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
@@ -847,6 +855,7 @@ const dfs: AlgoScenario = {
       `  return count`,
       `}`,
     ],
+    goLines: { 1: 1, 5: 6, 9: 10, 10: 10, 11: 10, 12: 10, 13: 11, 18: 16, 23: 21 },
   },
   steps: (() => {
     const rows = 3,
@@ -997,6 +1006,7 @@ const ms: AlgoScenario = {
       `  return out`,
       `}`,
     ],
+    goLines: { 1: 1, 2: 2, 3: 3, 4: 4, 9: 9, 13: 13 },
   },
   steps: (() => {
     // We visualize the array as it transforms across phases:

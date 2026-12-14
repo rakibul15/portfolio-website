@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Async & Concurrency Patterns — visualizer data model.
 //
 // Each scenario is a horizontal timeline. Events live in "lanes" (rows).
@@ -51,7 +53,7 @@ export interface AsyncPatternScenario {
   lanes: TimelineLane[]
   // Optional gridlines (ms markers shown on x-axis)
   gridStepMs: number
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   steps: AsyncPatternStep[]
 }
 
@@ -104,6 +106,7 @@ const debounce: AsyncPatternScenario = {
       `  d.timer = time.AfterFunc(d.delay, fn)`,
       `}`,
     ],
+    goLines: { 5: 11, 6: 12, 11: 0 },
   },
   steps: (() => {
     const events: TimelineEvent[] = []
@@ -256,6 +259,7 @@ const throttle: AsyncPatternScenario = {
       `  return true`,
       `}`,
     ],
+    goLines: { 5: 11, 7: 12, 13: 0 },
   },
   steps: (() => {
     const events: TimelineEvent[] = []
@@ -271,7 +275,7 @@ const throttle: AsyncPatternScenario = {
       out.push({ events: [...events], nowMs, vars, note, codeLine })
     }
 
-    push(0, [], [{ label: 'last call', value: 'never' }], 'User scrolls. onScroll fires rapidly.', 11)
+    push(0, [], [{ label: 'last call', value: 'never' }], 'User scrolls. onScroll fires rapidly.', 13)
 
     push(
       100,
@@ -414,6 +418,7 @@ const all: AsyncPatternScenario = {
       `  return err  // First error cancels all others.`,
       `}`,
     ],
+    goLines: { 1: 2, 4: 7 },
   },
   steps: (() => {
     const events: TimelineEvent[] = []
@@ -535,6 +540,7 @@ const race: AsyncPatternScenario = {
       `  return err`,
       `}`,
     ],
+    goLines: { 1: 0, 2: 2, 12: 7 },
   },
   steps: (() => {
     const events: TimelineEvent[] = []
@@ -659,6 +665,7 @@ const pool: AsyncPatternScenario = {
       ``,
       `if err := g.Wait(); err != nil { return err }`,
     ],
+    goLines: { 9: 3, 11: 7, 16: 12 },
   },
   steps: (() => {
     const events: TimelineEvent[] = []
@@ -787,6 +794,7 @@ const abort: AsyncPatternScenario = {
       `  }()`,
       `}`,
     ],
+    goLines: { 3: 4, 4: 5, 8: 11, 11: 13 },
   },
   steps: (() => {
     const events: TimelineEvent[] = []

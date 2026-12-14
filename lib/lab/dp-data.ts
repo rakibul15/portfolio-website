@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Dynamic Programming visualizer — 1D and 2D DP table walkthroughs.
 
 export type CellState =
@@ -35,7 +37,7 @@ export interface DPScenario {
   flavor: '1d' | '2d'
   blurb: string
   complexity: { time: string; space: string }
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   steps: DPStep[]
 }
 
@@ -85,6 +87,7 @@ const climbingStairs: DPScenario = {
       `  return dp[n]`,
       `}`,
     ],
+    goLines: { 4: 4, 6: 6, 9: 9, 11: 11 },
   },
   steps: (() => {
     const n = 6
@@ -233,6 +236,7 @@ const houseRobber: DPScenario = {
       `  return dp[n-1]`,
       `}`,
     ],
+    goLines: { 6: 6, 8: 8, 11: 11, 13: 13 },
   },
   steps: (() => {
     // nums = [2, 7, 9, 3, 1]
@@ -287,7 +291,7 @@ const houseRobber: DPScenario = {
       ],
       formula: 'dp[2] = max(7, 11) = 11',
       note: 'i=2. Choice: skip house 2 (keep dp[1]=7) OR rob it (dp[0]+9=11). Take max.',
-      codeLine: 12,
+      codeLine: 11,
     })
 
     out.push({
@@ -299,7 +303,7 @@ const houseRobber: DPScenario = {
       ],
       formula: 'dp[3] = max(11, 10) = 11',
       note: 'i=3. Skipping this small house keeps more loot than robbing it.',
-      codeLine: 12,
+      codeLine: 11,
     })
 
     out.push({
@@ -311,7 +315,7 @@ const houseRobber: DPScenario = {
       ],
       formula: 'dp[4] = max(11, 12) = 12',
       note: 'i=4. Robbing this house wins by 1.',
-      codeLine: 12,
+      codeLine: 11,
     })
 
     out.push({
@@ -321,7 +325,7 @@ const houseRobber: DPScenario = {
         { label: 'plan', value: 'rob houses 0, 2, 4 (loot 2+9+1)' },
       ],
       note: 'Done. Max loot = 12. Plan: rob houses 0, 2, 4 (skip adjacency rule respected).',
-      codeLine: 14,
+      codeLine: 13,
     })
 
     return out
@@ -387,6 +391,7 @@ const editDistance: DPScenario = {
       `  return dp[m][n]`,
       `}`,
     ],
+    goLines: { 3: 3, 7: 7, 11: 11, 12: 12, 14: 14, 22: 19 },
   },
   steps: (() => {
     // a = "cat", b = "cut" → distance 1 (replace 'a' with 'u')
@@ -486,7 +491,7 @@ const editDistance: DPScenario = {
       ],
       formula: 'match → dp[1][1] = dp[0][0] = 0',
       note: 'a[0]=c, b[0]=c. Match! Take diagonal value (no cost).',
-      codeLine: 13,
+      codeLine: 12,
     })
 
     filled.add('1,1')
@@ -503,7 +508,7 @@ const editDistance: DPScenario = {
       ],
       formula: 'mismatch → 1 + min(2, 0, 1) = 1',
       note: 'Mismatch. Take min of three neighbors + 1.',
-      codeLine: 16,
+      codeLine: 14,
     })
     filled.add('1,2')
 
@@ -515,7 +520,7 @@ const editDistance: DPScenario = {
       vars: [{ label: 'i,j', value: '(1, 3)' }],
       formula: 'mismatch → 1 + min(3, 1, 2) = 2',
       note: 'Continue along row 1. dp[1][3] = 2.',
-      codeLine: 16,
+      codeLine: 14,
     })
     filled.add('1,3')
 
@@ -528,7 +533,7 @@ const editDistance: DPScenario = {
       vars: [{ label: 'i,j', value: '(2, 1)' }],
       formula: 'mismatch → 1 + min(0, 2, 1) = 1',
       note: 'Row 2: a vs c at (2,1). dp[2][1] = 1.',
-      codeLine: 16,
+      codeLine: 14,
     })
     filled.add('2,1')
 
@@ -540,7 +545,7 @@ const editDistance: DPScenario = {
       vars: [{ label: 'i,j', value: '(2, 2)' }],
       formula: 'mismatch → 1 + min(1, 1, 0) = 1',
       note: 'a vs u. dp[2][2] = 1.',
-      codeLine: 16,
+      codeLine: 14,
     })
     filled.add('2,2')
 
@@ -574,7 +579,7 @@ const editDistance: DPScenario = {
       ],
       formula: 'match → dp[3][3] = dp[2][2] = 1',
       note: 'Last cell. a[2]=t, b[2]=t. Match! Take diagonal.',
-      codeLine: 13,
+      codeLine: 12,
     })
     filled.add('3,3')
 

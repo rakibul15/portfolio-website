@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Linked List visualizer — data model.
 //
 // Each scenario steps through a linked-list operation. The renderer shows
@@ -60,7 +62,7 @@ export interface LLScenario {
   variant: 'singly' | 'doubly' | 'cycle'
   blurb: string
   complexity: { time: string; space: string }
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   steps: LLStep[]
 }
 
@@ -141,6 +143,7 @@ const insertDelete: LLScenario = {
       `  if prev.Next != nil { prev.Next = prev.Next.Next }`,
       `}`,
     ],
+    goLines: { 1: 1, 5: 6, 11: 11, 15: 15 },
   },
   steps: (() => {
     const out: LLStep[] = []
@@ -197,7 +200,7 @@ const insertDelete: LLScenario = {
       ],
       showNullTerminator: true,
       note: 'insertAfter(prev = 20, 25): create node 25 with next = prev.next. Then prev.next = node 25.',
-      codeLine: 9,
+      codeLine: 11,
     })
 
     // Step 5: stabilize
@@ -213,7 +216,7 @@ const insertDelete: LLScenario = {
       edges: buildEdges([{ ...NEW1, state: 'normal' }, A, B, NEW2, C]),
       showNullTerminator: true,
       note: 'After insert: head → 5 → 10 → 20 → 25 → 30 → NULL.',
-      codeLine: 9,
+      codeLine: 11,
     })
 
     // Step 6: deleteAfter(B) — drops 25
@@ -238,7 +241,7 @@ const insertDelete: LLScenario = {
       ],
       showNullTerminator: true,
       note: 'deleteAfter(prev = 20): set prev.next = prev.next.next. The 25 node is unreachable — GC will collect it.',
-      codeLine: 13,
+      codeLine: 15,
     })
 
     // Step 7: final
@@ -248,7 +251,7 @@ const insertDelete: LLScenario = {
       edges: buildEdges([{ ...NEW1, state: 'normal' }, A, B, C]),
       showNullTerminator: true,
       note: 'After delete: head → 5 → 10 → 20 → 30 → NULL. One pointer rewire, O(1).',
-      codeLine: 13,
+      codeLine: 15,
     })
 
     return out
@@ -297,6 +300,7 @@ const reverse: LLScenario = {
       `  return prev`,
       `}`,
     ],
+    goLines: { 2: 2, 6: 6, 7: 7, 8: 8, 12: 12 },
   },
   steps: (() => {
     const A: LLNode = { id: 'a', value: 1, state: 'normal' }
@@ -458,7 +462,7 @@ const reverse: LLScenario = {
       edges: buildEdges(reversed),
       showNullTerminator: true,
       note: 'Done. curr is NULL → exit loop. Return prev = node 4 as the new head.',
-      codeLine: 13,
+      codeLine: 12,
     })
 
     return out
@@ -504,6 +508,7 @@ const cycle: LLScenario = {
       `  return false`,
       `}`,
     ],
+    goLines: { 2: 2, 5: 4, 9: 8 },
   },
   steps: (() => {
     // List: A → B → C → D → E → back to C (cycle)
@@ -566,7 +571,7 @@ const cycle: LLScenario = {
       edges: baseEdges,
       showNullTerminator: false,
       note: 'Tick 3. slow → 4. fast steps from 5 → 3 (cycle) → 4. They MEET at node 4. Return true.',
-      codeLine: 8,
+      codeLine: 9,
     })
 
     out.push({
@@ -575,7 +580,7 @@ const cycle: LLScenario = {
       edges: baseEdges,
       showNullTerminator: false,
       note: "Cycle detected. Without Floyd's, we would have needed O(n) space (a visited set). This is O(1).",
-      codeLine: 8,
+      codeLine: 9,
     })
 
     return out
@@ -623,6 +628,7 @@ const doubly: LLScenario = {
       `  node.Next = fresh`,
       `}`,
     ],
+    goLines: { 1: 1, 7: 6, 10: 7, 12: 11 },
   },
   steps: (() => {
     const A: LLNode = { id: 'a', value: 1, state: 'normal' }

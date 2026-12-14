@@ -7,6 +7,7 @@ import { scenarios, type AlgoScenario, type AlgoLanguage } from '@/lib/lab/algor
 import { ArrayViewRenderer } from './array-view'
 import { GridViewRenderer } from './grid-view'
 import { CodePanel } from '../event-loop/code-panel'
+import { highlightedLine } from '@/lib/lab/two-language-code'
 
 const SPEEDS = [
   { label: '0.5×', ms: 1800 },
@@ -190,7 +191,7 @@ export function AlgorithmsViz() {
           language={language}
           setLanguage={setLanguage}
           code={scenario.code[language]}
-          activeLine={step.codeLine ?? 0}
+          activeLine={highlightedLine(scenario.code, language, step.codeLine ?? 0)}
         />
       </div>
 
@@ -233,7 +234,7 @@ export function AlgorithmsViz() {
               <div className="flex-1 min-h-0 overflow-y-auto border border-stroke">
                 <CodePanel
                   code={scenario.code[language]}
-                  activeLine={step.codeLine ?? 0}
+                  activeLine={highlightedLine(scenario.code, language, step.codeLine ?? 0)}
                 />
               </div>
             </div>

@@ -295,7 +295,7 @@ const scenario3: FiberScenario = (() => {
 const scenario4: FiberScenario = (() => {
   const { out, push } = makeBuilder()
   push({}, 'Same setup, but App wraps onSelect in useCallback with an empty dep array. Function identity is stable.', 0)
-  push({ app: 'state-change' }, 'setCount fires.', 9)
+  push({ app: 'state-change' }, 'setCount fires.', 8)
   push({ app: 'rendering' }, 'App runs. useCallback returns the SAME function instance as last render (deps unchanged).', 11)
   push({ app: 'committed', header: 'rendering' }, 'Header renders (no memo).', 13)
   push({ header: 'committed', main: 'rendering' }, 'Main runs.', 13)

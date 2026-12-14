@@ -1,3 +1,5 @@
+import type { TwoLanguageCode } from './two-language-code'
+
 // Binary Search Tree visualizer — data model.
 //
 // A BST node has a value, an optional left child (smaller values),
@@ -42,7 +44,7 @@ export interface BSTScenario {
   name: string
   blurb: string
   complexity: { time: string; space: string }
-  code: { js: string[]; go: string[] }
+  code: TwoLanguageCode
   steps: BSTStep[]
 }
 
@@ -129,6 +131,7 @@ const insert: BSTScenario = {
       `  return root`,
       `}`,
     ],
+    goLines: { 7: 6, 8: 8, 10: 11, 12: 13, 14: 15 },
   },
   steps: (() => {
     const out: BSTStep[] = []
@@ -329,6 +332,7 @@ const search: BSTScenario = {
       `  return false`,
       `}`,
     ],
+    goLines: { 1: 1, 4: 4, 5: 5 },
   },
   steps: (() => {
     const out: BSTStep[] = []
@@ -438,6 +442,7 @@ const inorder: BSTScenario = {
       `  return out`,
       `}`,
     ],
+    goLines: { 1: 1, 3: 6, 4: 7, 5: 8, 6: 11 },
   },
   steps: (() => {
     const out: BSTStep[] = []
@@ -556,6 +561,7 @@ const del: BSTScenario = {
       `  return root`,
       `}`,
     ],
+    goLines: { 1: 1, 7: 8, 12: 11, 13: 12, 14: 13, 15: 14 },
   },
   steps: (() => {
     const out: BSTStep[] = []
@@ -574,7 +580,7 @@ const del: BSTScenario = {
         baseTree(),
         [{ label: 'target', value: 'delete 5 (root)' }],
         'Delete 5 (the root). 5 has TWO children — we need to find its in-order successor.',
-        7,
+        1,
       ),
     )
 
@@ -587,7 +593,7 @@ const del: BSTScenario = {
           { label: 'case', value: 'two children' },
         ],
         'Found 5. Both subtrees exist → cannot just unlink. Find the smallest value in the RIGHT subtree.',
-        12,
+        7,
       ),
     )
 
@@ -604,7 +610,7 @@ const del: BSTScenario = {
           { label: 'curr', value: '7' },
         ],
         'Successor = leftmost node of right subtree. Right of 5 is 7.',
-        13,
+        12,
       ),
     )
     out.push(
@@ -620,7 +626,7 @@ const del: BSTScenario = {
           { label: 'reason', value: 'leftmost of right subtree' },
         ],
         'Walk left from 7 → 6. Left of 6 is null. So 6 is the in-order successor.',
-        14,
+        13,
       ),
     )
 
@@ -637,7 +643,7 @@ const del: BSTScenario = {
           { label: 'next', value: 'delete original 6 from right subtree' },
         ],
         'Copy the successor value (6) into the root node. Now we have two 6s — delete the original.',
-        15,
+        14,
       ),
     )
 
@@ -654,7 +660,7 @@ const del: BSTScenario = {
           { label: 'tree size', value: '6' },
         ],
         'Original 6 was a leaf — easy delete. Tree is still a valid BST: every left subtree < node < every right subtree.',
-        16,
+        15,
       ),
     )
 
