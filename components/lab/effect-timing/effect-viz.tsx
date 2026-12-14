@@ -35,15 +35,17 @@ export function EffectViz() {
   const step = scenario.steps[effectiveStepIndex]
   const isAtEnd = effectiveStepIndex >= totalSteps - 1
 
-  // Accumulate console output up to (and including) the current step.
+  // Accumulate console output up to (and including) the current step. Uses
+  // effectiveStepIndex: on the render that switches scenario, stepIndex still
+  // belongs to the previous scenario and can run past this one's steps.
   const consoleOutput = useMemo(() => {
     const out: string[] = []
-    for (let i = 0; i <= stepIndex; i++) {
+    for (let i = 0; i <= effectiveStepIndex; i++) {
       const add = scenario.steps[i].consoleAdd
       if (add) out.push(add)
     }
     return out
-  }, [stepIndex, scenario])
+  }, [effectiveStepIndex, scenario])
 
   useEffect(() => {
     if (!isPlaying || isAtEnd) {
