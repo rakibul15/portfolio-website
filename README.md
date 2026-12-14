@@ -58,3 +58,22 @@ npm run dev
 ```
 
 Then open http://localhost:3000/lab.
+
+## Tests
+
+```bash
+npm test            # Vitest
+npm run typecheck   # route types, then tsc --noEmit
+npm run lint
+```
+
+- `lib/lab/scenarios.test.ts` checks every visualizer's data: each scenario
+  has steps with notes, and every code highlight points at a line that exists.
+  It also covers the two pure helpers, `layoutTree` and the Web Vitals `rate`
+  thresholds.
+- `components/lab/scenario-switching.test.tsx` renders all 16 visualizers,
+  steps through every scenario, and switches scenario after the last step:
+  the case that used to crash.
+
+CI runs lint, types, tests and a production build on every push to `main` and
+every pull request.

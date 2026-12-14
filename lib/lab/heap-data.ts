@@ -305,7 +305,7 @@ const extract: HeapScenario = {
         { label: 'heap', value: '[50, 30, 40, 10, 20]' },
       ],
       note: 'Done. Returned 70. Heap is now [50, 30, 40, 10, 20] — still a valid max-heap.',
-      codeLine: 21,
+      codeLine: 19,
     },
   ],
 }
