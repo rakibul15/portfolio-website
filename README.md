@@ -42,6 +42,10 @@ The data-structure visualizers show each operation in both TypeScript and Go.
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion,
 react-hook-form + zod for the contact form, react-resizable-panels for the lab layout.
 
+The fonts (Playfair Display, JetBrains Mono, Outfit) are stored in `app/fonts`
+and loaded with `next/font/local`, so a build never calls Google Fonts. Their
+SIL Open Font Licenses sit beside them.
+
 ## Structure
 
 | Path | Contents |

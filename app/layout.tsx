@@ -1,24 +1,31 @@
 import type { Metadata } from "next";
-import { Playfair_Display, JetBrains_Mono, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+// The fonts live in app/fonts rather than coming from next/font/google, so a
+// build never depends on Google Fonts. (Google sometimes answers build
+// servers with font URLs that Next 16.1's loader can't parse, which failed
+// production deploys.) Each file is the variable-weight latin subset that
+// Google Fonts serves, byte for byte. Licenses: app/fonts/OFL-*.txt.
+const playfair = localFont({
   variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/playfair-display-latin.woff2", weight: "400 900", style: "normal" },
+    { path: "./fonts/playfair-display-italic-latin.woff2", weight: "400 900", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
 });
 
-const jetbrains = JetBrains_Mono({
+const jetbrains = localFont({
   variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "400 500",
 });
 
-const outfit = Outfit({
+const outfit = localFont({
   variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  src: "./fonts/outfit-latin.woff2",
+  weight: "100 900",
 });
 
 const siteUrl = "https://rakibulhasan.dev";
