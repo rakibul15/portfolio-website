@@ -68,9 +68,12 @@ npm run lint
 ```
 
 - `lib/lab/scenarios.test.ts` checks every visualizer's data: each scenario
-  has steps with notes, and every code highlight points at a line that exists.
+  has steps with notes, and every code highlight points at a real line of
+  code (not a blank line or a comment), in both the TypeScript and Go tabs.
   It also covers the two pure helpers, `layoutTree` and the Web Vitals `rate`
   thresholds.
+- `components/lab/code-highlight.test.tsx` steps through the seven
+  two-language visualizers and checks the running line in each tab.
 - `components/lab/scenario-switching.test.tsx` renders all 16 visualizers,
   steps through every scenario, and switches scenario after the last step:
   the case that used to crash.
