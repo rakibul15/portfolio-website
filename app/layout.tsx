@@ -114,7 +114,7 @@ const jsonLd = {
   },
   sameAs: [
     "https://www.linkedin.com/in/rakibul-hasan-514649130/",
-    "https://github.com/rakibulhasan",
+    "https://github.com/rakibul15",
   ],
   knowsAbout: [
     "React",

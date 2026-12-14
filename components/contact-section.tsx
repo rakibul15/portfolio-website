@@ -19,7 +19,7 @@ type ContactFormData = z.infer<typeof contactSchema>
 const socialLinks = [
   {
     label: 'GitHub',
-    url: 'https://github.com/rakibulhasan',
+    url: 'https://github.com/rakibul15',
   },
   {
     label: 'LinkedIn',
